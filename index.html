@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Марк — вскрытие замков и авто без повреждений | Санкт-Петербург и ЛО</title>
+<meta name="description" content="Частный мастер по вскрытию замков и автомобилей без повреждений в Санкт-Петербурге и Ленинградской области. Выезд за 5 минут, фиксированная цена, гарантия 1 год.">
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#1a1e26;
+    --accent:#f5a623;
+    --accent2:#ff6b35;
+    --text:#f2f4f8;
+    --muted:#9aa3b2;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+  }
+  a{color:var(--accent);text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  h2{font-size:clamp(26px,4vw,36px);margin-bottom:24px}
+  h2 span{color:var(--accent)}
+  .btn{
+    display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#111;font-weight:700;padding:16px 34px;border-radius:50px;
+    font-size:17px;transition:transform .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,166,35,.35)}
+  .btn-ghost{
+    display:inline-block;border:2px solid var(--accent);color:var(--accent);
+    padding:14px 32px;border-radius:50px;font-weight:600;transition:background .2s;
+  }
+  .btn-ghost:hover{background:rgba(245,166,35,.12)}
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    position:sticky;top:0;z-index:100;
+    background:rgba(15,17,21,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo em{color:var(--accent);font-style:normal}
+  .topbar nav{display:flex;gap:24px}
+  .topbar nav a{color:var(--muted);font-size:15px;transition:color .2s}
+  .topbar nav a:hover{color:var(--accent)}
+  .topbar .phone{font-weight:700;font-size:17px;white-space:nowrap}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:26px;cursor:pointer}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:calc(100vh - 64px);
+    display:flex;align-items:center;
+    background:
+      linear-gradient(rgba(15,17,21,.82),rgba(15,17,21,.95)),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1600&q=80') center/cover;
+  }
+  .hero .badge{
+    display:inline-block;background:rgba(245,166,35,.15);border:1px solid var(--accent);
+    color:var(--accent);padding:6px 16px;border-radius:50px;font-size:14px;font-weight:600;margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(30px,5.5vw,52px);line-height:1.15;margin-bottom:18px}
+  .hero h1 em{color:var(--accent);font-style:normal}
+  .hero p.lead{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:640px;margin-bottom:32px}
+  .hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap}
+  .hero-stats div b{display:block;font-size:28px;color:var(--accent)}
+  .hero-stats div span{color:var(--muted);font-size:14px}
+
+  /* ===== CARDS ===== */
+  .grid{display:grid;gap:20px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid rgba(255,255,255,.07);
+    border-radius:var(--radius);padding:28px;transition:transform .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card .icon{font-size:34px;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* ===== STEPS ===== */
+  .steps{counter-reset:step}
+  .step{
+    background:var(--card);border-radius:var(--radius);padding:24px 24px 24px 76px;
+    position:relative;margin-bottom:16px;border:1px solid rgba(255,255,255,.07);
+  }
+  .step::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:22px;top:24px;width:34px;height:34px;border-radius:50%;
+    background:var(--accent);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .step b{display:block;margin-bottom:4px}
+
+  /* ===== BONUS ===== */
+  .bonus{
+    background:linear-gradient(135deg,rgba(245,166,35,.12),rgba(255,107,53,.12));
+    border:1px solid rgba(245,166,35,.35);border-radius:var(--radius);
+    padding:36px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  }
+  .bonus b{color:var(--accent);font-size:26px}
+
+  /* ===== CONTACT ===== */
+  .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .contact-cards .card{text-align:center}
+  .contact-cards .card a{font-size:22px;font-weight:700;display:block;margin-top:8px}
+
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+  .note{color:var(--muted);font-size:14px;margin-top:20px}
+
+  /* ===== FLOAT CALL ===== */
+  .float-call{
+    position:fixed;right:20px;bottom:20px;z-index:200;
+    width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    box-shadow:0 6px 20px rgba(245,166,35,.45);
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width:820px){
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .topbar nav{
+      display:none;position:absolute;top:64px;left:0;right:0;
+      background:var(--bg);flex-direction:column;padding:20px;gap:16px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .topbar nav.open{display:flex}
+    .burger{display:block}
+    .topbar .phone{font-size:15px}
+    section{padding:48px 0}
+    .hero{min-height:auto;padding:80px 0}
+    .bonus{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="logo">Марк<em>.Замки</em></div>
+    <nav id="menu">
+      <a href="#uslugi">Услуги</a>
+      <a href="#preim">Преимущества</a>
+      <a href="#kak">Как работаю</a>
+      <a href="#bonus">Бонусы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+79990000000">☎ +7 (999) 000-00-00</a>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- ПЕРВЫЙ ЭКРАН -->
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">🚗 Выезд за 5 минут — СПб и Ленобласть</span>
+    <h1>Вскрытие замков и авто <em>без повреждений</em> в Санкт-Петербурге</h1>
+    <p class="lead">
+      Здравствуйте, меня зовут Марк! Я частный мастер по вскрытию замков и автомобилей.
+      На объявлениях именно я, общаюсь с вами тоже я, и приезжаю к вам тоже именно я —
+      не Вася, не Петя. Работая с частным мастером, вы не переплачиваете компаниям и посредникам.
+    </p>
+    <div class="cta">
+      <a class="btn" href="tel:+79990000000">Позвонить сейчас</a>
+      <a class="btn-ghost" href="https://wa.me/79990000000">Написать в WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>5 мин</b><span>срочный выезд</span></div>
+      <div><b>0 повреждений</b><span>замок и авто целы</span></div>
+      <div><b>1 год</b><span>гарантия на работы</span></div>
+      <div><b>24/7</b><span>всегда на связи</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="uslugi">
+  <div class="wrap">
+    <h2>Для вас: <span>услуги</span></h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">🔓</div>
+        <h3>Аварийное вскрытие замков и авто</h3>
+        <p>Двери квартир, домов, офисов и автомобилей — без повреждений замка и кузова. Открываю то, что другие «высверливают».</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔧</div>
+        <h3>Замена и ремонт замков</h3>
+        <p>Подберу оптимальное решение именно для вас: под вашу дверь, бюджет и задачи. Работаю напрямую с производителем замков — это экономит ваши деньги.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔋</div>
+        <h3>Прикурка и подкачка колёс</h3>
+        <p>Автомобиль не завёлся или спустило колесо? Приеду с оборудованием и помогу на месте.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<section id="preim">
+  <div class="wrap">
+    <h2>Почему выбирают <span>частного мастера</span></h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="icon">💰</div>
+        <h3>Без наценок посредников</h3>
+        <p>Вы платите частному мастеру напрямую, а не диспетчерам и компаниям — поэтому цена ниже при том же качестве.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💵</div>
+        <h3>Фиксированная цена</h3>
+        <p>Вы заплатите сумму не выше той, которая оговорена. Никаких «доплат по факту приезда».</p>
+      </div>
+      <div class="card">
+        <div class="icon">⏱</div>
+        <h3>Выезд за 5–10 минут</h3>
+        <p>Сразу назову точное время приезда. Работаю по всему Санкт-Петербургу и Ленинградской области.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📞</div>
+        <h3>Бесплатная консультация</h3>
+        <p>До начала работ бесплатно консультирую, чтобы подобрать лучшее решение именно для вас.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡</div>
+        <h3>Гарантия 1 год</h3>
+        <p>Несу ответственность за свою работу: гарантия на все виды работ — 1 год.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Оплата по факту</h3>
+        <p>Платите только после выполнения всех работ, когда результат вас устраивает.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАК РАБОТАЮ -->
+<section id="kak">
+  <div class="wrap">
+    <h2>Как я <span>работаю</span></h2>
+    <div class="steps">
+      <div class="step"><b>Вы звоните или пишете</b>Я всегда онлайн — отвечаю сразу, задаю пару уточняющих вопросов.</div>
+      <div class="step"><b>Называю точную цену и время приезда</b>Стоимость фиксируется: выше оговоренной вы не заплатите.</div>
+      <div class="step"><b>Выезжаю за 5–10 минут</b>Приезжаю сам, с инструментом, по СПб и Ленобласти.</div>
+      <div class="step"><b>Выполняю работу без повреждений</b>Вскрываю аккуратно, при необходимости сразу меняю или ремонтирую замок.</div>
+      <div class="step"><b>Вы оплачиваете по факту</b>После выполнения работ и даю гарантию 1 год.</div>
+    </div>
+  </div>
+</section>
+
+<!-- БОНУСЫ -->
+<section id="bonus">
+  <div class="wrap">
+    <h2>Бонусы <span>после вскрытия</span></h2>
+    <div class="bonus">
+      <div>
+        💳 После вскрытия — <b>скидка 30%</b> на замену замка
+      </div>
+      <div>
+        🚗 После вскрытия авто — <b>скидка 50%</b> на прикурку и подкачку колёс
+      </div>
+      <a class="btn" href="tel:+79990000000">Воспользоваться бонусом</a>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts">
+  <div class="wrap">
+    <h2>Пишите, звоните — <span>я всегда онлайн</span></h2>
+    <div class="contact-cards">
+      <div class="card">
+        <div class="icon">☎️</div>
+        Позвонить
+        <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+      </div>
+      <div class="card">
+        <div class="icon">💬</div>
+        WhatsApp
+        <a href="https://wa.me/79990000000">Написать в WhatsApp</a>
+      </div>
+      <div class="card">
+        <div class="icon">✈️</div>
+        Telegram
+        <a href="https://t.me/username">Написать в Telegram</a>
+      </div>
+      <div class="card">
+        <div class="icon">📍</div>
+        География работы
+        <a href="#">Санкт-Петербург и ЛО</a>
+      </div>
+    </div>
+    <p class="note">Работаю ежедневно, без выходных. Отвечаю на звонки и сообщения круглосуточно.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Марк — частный мастер по вскрытию замков и авто без повреждений. Санкт-Петербург и Ленинградская область.
+  </div>
+</footer>
+
+<a class="float-call" href="tel:+79990000000" aria-label="Позвонить">📞</a>
+
+<script>
+  // Закрывать мобильное меню после клика по пункту
+  document.querySelectorAll('#menu a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('menu').classList.remove('open'))
+  );
+</script>
+
+</body>
+</html>
